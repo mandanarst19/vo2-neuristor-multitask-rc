@@ -4,7 +4,7 @@ Simulation scripts, result data and figure scripts for the paper *Thermal coupli
 
 A simulated 28 × 28 array of thermally coupled VO₂ neuristors is used as a reservoir. For the image tasks, the input is static and the array is reset before each image, so in this protocol the array acts as a fixed nonlinear feature map, close to a physical extreme learning machine. Without a reset between inputs, the same array has a short fading memory of about one to two inputs, which is measured with the memory capacity and three temporal benchmarks (paper section 3.6). Each Colored MNIST image is encoded as one input voltage per pixel. From the same 15,680 features (784 neurons × 20 time bins of 0.5 µs), three readouts are trained at the same time: digit (10 classes), colour (10 classes) and parity (2 classes). The array itself is never trained.
 
-Archived version: `[Zenodo DOI, to be added at submission]`
+Archived version (v1.0): [https://doi.org/10.5281/zenodo.24692481](https://doi.org/10.5281/zenodo.24692481)
 
 ---
 
