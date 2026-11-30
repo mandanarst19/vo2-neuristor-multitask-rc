@@ -1,5 +1,5 @@
 # =============================================================================
-# R–T hysteresis of the VO2 model (Zhang et al. model.py) — Paper 1, Appendix figure
+# R–T hysteresis of the VO2 model (Zhang et al. model.py) — Paper, Appendix figure
 # Kaggle cell (CPU is enough, < 1 min). Needs model.py in the inputs. No reservoir simulation:
 # one VO2 element is driven through prescribed temperature paths and R(T) is recorded.
 # Output: /kaggle/working/figures/rt_loop.json  → send this file.

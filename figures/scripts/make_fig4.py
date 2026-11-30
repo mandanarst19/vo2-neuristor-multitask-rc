@@ -43,7 +43,7 @@ ax.set_xticks(range(10)); ax.set_yticks(range(10))
 ax.set_xticklabels(N, rotation=60, ha='right', rotation_mode='anchor'); ax.set_yticklabels(N)
 for tl in ax.get_xticklabels() + ax.get_yticklabels():
     if tl.get_text() in in_pair: tl.set_color(COL)
-ax.set_xlabel('Predicted colour'); ax.set_ylabel('True colour')
+ax.set_xlabel('Predicted color'); ax.set_ylabel('True color')
 ax.tick_params(length=0)
 cb = fig.colorbar(im, ax=ax, fraction=0.045, pad=0.03); cb.set_label('Share of true class (%)', fontsize=8)
 cb.ax.tick_params(labelsize=8)
@@ -61,8 +61,8 @@ for i, n in enumerate(NAMES):
     axb.scatter(x, acc_lg[i], s=26, marker='D', color=P[i], edgecolors=ec, linewidths=lw, zorder=3)
 axb.set_xscale('log'); axb.set_xlim(5, 400); axb.set_ylim(40, 103)
 axb.set_xticks([10, 30, 100, 300]); axb.set_xticklabels(['10', '30', '100', '300'])
-axb.set_xlabel('Δ$V$ to nearest colour, full-intensity pixel (mV)')
-axb.set_ylabel('Per-class colour accuracy (%)')
+axb.set_xlabel('Δ$V$ to nearest color, full-intensity pixel (mV)')
+axb.set_ylabel('Per-class color accuracy (%)')
 axb.yaxis.grid(True, color='0.9', lw=0.4); axb.set_axisbelow(True)
 h = [Line2D([], [], marker='o', ls='', ms=5, mfc='white', mec='k', mew=0.5, label='ridge readout (linear, as in a)'),
      Line2D([], [], marker='D', ls='', ms=4.5, mfc='white', mec='k', mew=0.5, label='logistic readout'),

@@ -1,6 +1,6 @@
 # =============================================================================
 # R6 — JITTER TEST: first/third-switch time across noise realisations (RECONSTRUCTION of T3 / PART B)
-# Paper 1 → paper1_data.json: jitter_sigma2e-4
+# Paper → paper1_data.json: jitter_sigma2e-4
 # =============================================================================
 # RECONSTRUCTED, NOT THE ORIGINAL. Definitions (WRITING_BRIEF §4): jitter = std of each neuron's first
 # (third) switch time over 8 noise realisations, median over the neurons that switch (≥ 3 times) in ALL 8;

@@ -1,6 +1,6 @@
 # =============================================================================
 # Baseline D (per-pixel sigmoids, no dynamics, no coupling) — ridge checks + LOGISTIC readout
-# Paper 1, novelty 2 / 4. STANDALONE Kaggle cell. Needs paper1_data.json in the inputs, Internet ON.
+# Paper. STANDALONE Kaggle cell. Needs paper1_data.json in the inputs, Internet ON.
 # No model.py and no GPU needed (D has no simulation). CPU notebook is fine; RAM ~15 GB peak.
 #
 # What it does

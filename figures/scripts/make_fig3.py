@@ -13,7 +13,7 @@ from matplotlib.patches import Patch
 JS, NPZ, SNP, OUT = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 MM = 1 / 25.4
 TASK_COL = {'digit': '#0072B2', 'color': '#D55E00', 'parity': '#009E73'}
-TASKS = [('digit', 'Digit'), ('color', 'Colour'), ('parity', 'Parity')]
+TASKS = [('digit', 'Digit'), ('color', 'Color'), ('parity', 'Parity')]
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import iop_style as IOP
@@ -59,7 +59,7 @@ for t, _ in TASKS:
     axB.plot(c, [100 * a[t] for a in sl['acc']], '-', marker=IOP.TASK_MK[t], ms=2.4, lw=0.9, color=TASK_COL[t])
 axB.axvline(T_FIRST, color='0.5', lw=0.6, ls=':')
 axB.set_xlim(0, 10); axB.set_xticks(range(0, 11, 2)); axB.set_ylim(0, 100)
-axB.set_xlabel('Window centre (µs)'); axB.set_ylabel('Test accuracy (%)')
+axB.set_xlabel('Window center (µs)'); axB.set_ylabel('Test accuracy (%)')
 
 # ---------------- (c) first switch vs. input voltage ----------------
 V = z['VB'].astype(float).ravel()

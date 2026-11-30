@@ -3,13 +3,13 @@
 # Only differences from logistic_D_kaggle.py: C_GRID, MAX_ITER 3000, output folder logistic_D_Cext, ridge 20k skipped.
 # Ridge 60k is kept: it rebuilds the features and re-checks the D definition (must print PASS).
 # Why: the first run chose C = 0.1 at the grid edge with validation still rising, so 92.19 % is only a lower bound.
-# If D's colour accuracy with a logistic readout exceeded 96.11 % (uncoupled reservoir + logistic), novelty 2
+# If D's colour accuracy with a logistic readout exceeded 96.11 % (uncoupled reservoir + logistic)
 # ("single-neuron dynamics beat D on colour with both readouts") would fail — this run decides it.
 # Expected time: CPU notebook, roughly 2–5 h (C = 1 and 10 converge more slowly than C = 0.1).
 # =============================================================================
 # =============================================================================
 # Baseline D (per-pixel sigmoids, no dynamics, no coupling) — ridge checks + LOGISTIC readout
-# Paper 1, novelty 2 / 4. STANDALONE Kaggle cell. Needs paper1_data.json in the inputs, Internet ON.
+# Paper. STANDALONE Kaggle cell. Needs paper1_data.json in the inputs, Internet ON.
 # No model.py and no GPU needed (D has no simulation). CPU notebook is fine; RAM ~15 GB peak.
 #
 # What it does

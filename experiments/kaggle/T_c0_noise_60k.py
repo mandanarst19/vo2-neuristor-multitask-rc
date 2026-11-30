@@ -1,14 +1,14 @@
 # =============================================================================
-# T_C0 — C0 × NOISE AT THE MAIN PROTOCOL (60k) (Paper 1, novelty 5)
+# T_C0 — C0 × NOISE AT THE MAIN PROTOCOL (60k) (paper)
 # =============================================================================
-# QUESTION: does the novelty-5 result (faster charging ↔ noise robustness), so far only in the reduced
+# QUESTION: does the C0 noise result (faster charging ↔ noise robustness), so far only in the reduced
 # protocol (20k, one noise seed), hold with the main protocol (60k)?
 # Conditions, in priority order (each saved separately; a crash loses at most one):
 #   1) c0_0.5_sigma3e-4   key cell: 20k gave 89.61 / 77.99 / 92.20, no neuron without switching
 #   2) c0_1.0_sigma3e-4   key cell: 20k gave 80.60 / 56.76 / 85.58, 97 % never switch
 #   3) c0_0.5_sigma0      optional: noise-free reference for C0 × 0.5 at 60k
 #                          (C0 × 1.0 at σ = 0, 60k is the final run: 91.38 / 81.48 / 93.43)
-# PREDICTION if novelty 5 holds at 60k: (1) stays close to its noise-free level; (2) loses most of its
+# PREDICTION if the C0 noise result holds at 60k: (1) stays close to its noise-free level; (2) loses most of its
 # colour accuracy and almost all switching; (3) ≈ the final run (same noise-free accuracy for all C0).
 #
 # Core (dataset, reservoir, F1/F2/F7, P5 ridge) copied unchanged from R1_final_sigma0_60k.py;
@@ -268,5 +268,5 @@ if not SMOKE and 'c0_0.5_sigma3e-4' in done and 'c0_1.0_sigma3e-4' in done:
     a5, a10 = done['c0_0.5_sigma3e-4']['test_acc'], done['c0_1.0_sigma3e-4']['test_acc']
     base5 = done['c0_0.5_sigma0']['test_acc'] if 'c0_0.5_sigma0' in done else FINAL60
     holds = (base5['color'] - a5['color'] < 0.03) and (a5['color'] - a10['color'] > 0.10)
-    print('VERDICT:', 'novelty 5 HOLDS at 60k (C0 × 0.5 keeps its colour accuracy at σ = 3e-4, C0 × 1.0 loses it)'
+    print('VERDICT:', 'the C0 noise result HOLDS at 60k (C0 × 0.5 keeps its colour accuracy at σ = 3e-4, C0 × 1.0 loses it)'
           if holds else 'NOT as predicted — send me the output')

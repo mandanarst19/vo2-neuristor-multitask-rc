@@ -1,12 +1,12 @@
 # =============================================================================
 # R5 — DIAGNOSTICS: hysteresis-reversal counting + dt dependence (RECONSTRUCTION)
-# Paper 1 → paper1_data.json: diagnostics_dt (24 rows)
+# Paper → paper1_data.json: diagnostics_dt (24 rows)
 # =============================================================================
 # RECONSTRUCTED, NOT THE ORIGINAL. The loop, the noise rescaling σ_eq·√(10/dt), torch.manual_seed(1000 + b)
 # and the summary are copied from the surviving tail of the original cell. Reversals are counted by a copy of
 # VO2.reversal attached to ONE instance (the class keeps the original method: F7 assert stays valid).
 # Images: the first 1024 MNIST test images, colours np.random.RandomState(0).randint(0, 10, 1024) — confirmed
-# from the original code text (chat "نتایج پایپ‌لاین گیت‌هاب"); original batch = 32 with torch.manual_seed(1000 + b). Every row is compared with
+# from the original code text; original batch = 32 with torch.manual_seed(1000 + b). Every row is compared with
 # diagnostics.json. ~1.5 h on a T4 (dt = 5 rows take twice as long).
 # =============================================================================
 SMOKE = True

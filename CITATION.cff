@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these scripts or data, please cite the paper below."
-title: "Thermal coupling and simultaneous multi-task reservoir computing in VO2 neuristor arrays: scripts and data"
+title: "Thermal coupling trades amplitude for spatial information in a multi-task VO2 neuristor array: scripts and data"
 authors:
   - family-names: Roosta
     given-names: Mandana

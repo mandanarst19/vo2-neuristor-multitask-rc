@@ -1,4 +1,4 @@
-"""Shared figure style for Paper 1 — IOP Publishing (Neuromorphic Computing and Engineering).
+"""Shared figure style for Paper — IOP Publishing (Neuromorphic Computing and Engineering).
 
 IOP rules: single column 8.5 cm, double column 15 cm; text 8–12 pt at final size; vector PDF;
 Helvetica-type font; panel labels "(a)"; information must survive greyscale (colour + marker/hatch).

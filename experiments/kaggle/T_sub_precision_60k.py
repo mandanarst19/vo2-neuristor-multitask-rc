@@ -1,5 +1,5 @@
 # =============================================================================
-# T_SUB_PREC — NUMERICAL-PRECISION CHECK of the sub-threshold colour gain (Paper 1, novelty 3)
+# T_SUB_PREC — NUMERICAL-PRECISION CHECK of the sub-threshold colour gain (paper)
 # main protocol (60k), σ = 0, window 0–2 µs (bins 0–3) and 0–1 µs (bins 0–1)
 # =============================================================================
 # WHY: in T_SUB (2026-11-07) the FROZEN-T model — temperature held at T_base, so R is constant and every

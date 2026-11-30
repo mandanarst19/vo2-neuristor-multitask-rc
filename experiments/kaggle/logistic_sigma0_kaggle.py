@@ -1,5 +1,5 @@
 # =============================================================================
-# Logistic readout on the σ = 0, 60k reservoir features — Paper 1, novelty 4 ("not the readout"?)
+# Logistic readout on the σ = 0, 60k reservoir features
 # STANDALONE Kaggle cell. Needs model.py + paper1_data.json in the inputs, Internet ON, GPU T4.
 #
 # What it does (C0 × 1.0, σ = 0, P5 protocol, 60k train / 10k val / 10k test):

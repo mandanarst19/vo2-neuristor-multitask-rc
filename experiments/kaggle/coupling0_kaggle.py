@@ -1,5 +1,5 @@
 # =============================================================================
-# Thermal-coupling control — P5 protocol, n_train = 20k — STANDALONE Kaggle cell (Paper 1)
+# Thermal-coupling control — P5 protocol, n_train = 20k — STANDALONE Kaggle cell (Paper)
 # =============================================================================
 # Needs in the notebook inputs: model.py (Zhang code) and paper1_data.json. Internet ON (MNIST).
 # Accelerator: GPU T4 recommended (simulation on GPU, ridge readout on CPU float64).

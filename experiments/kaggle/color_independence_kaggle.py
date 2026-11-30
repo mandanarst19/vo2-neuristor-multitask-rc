@@ -1,5 +1,5 @@
 # Colored MNIST: digit–color independence (labels only, no simulation). CPU, Internet ON, ~1 min.
-# Paper 1 → paper1_data.json: colour_label_independence. Run 2026-11-07; colour assignment verified
+# Paper → paper1_data.json: colour_label_independence. Run 2026-11-07; colour assignment verified
 # (test colour counts equal the row sums of sigma0_60k_final.confusion_color: PASS).
 import os, json, numpy as np
 from scipy.stats import chi2_contingency

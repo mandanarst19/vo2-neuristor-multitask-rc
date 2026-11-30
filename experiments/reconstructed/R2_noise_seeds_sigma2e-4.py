@@ -1,6 +1,6 @@
 # =============================================================================
 # R2 — RESERVOIR AT σ = 2×10⁻⁴, THREE NOISE SEEDS, 60k  (RECONSTRUCTION of rerun_v2 CELL 2–4)
-# Paper 1 → paper1_data.json: baselines_60k.reservoir_sigma2e-4_3seeds_mean (87.37 ± 0.28 / 78.19 ± 0.47 / 90.00 ± 0.26)
+# Paper → paper1_data.json: baselines_60k.reservoir_sigma2e-4_3seeds_mean (87.37 ± 0.28 / 78.19 ± 0.47 / 90.00 ± 0.26)
 # =============================================================================
 # RECONSTRUCTED, NOT THE ORIGINAL. Same verified core and P5 readout as R1; full window only.
 # The original noise-seed scheme is unknown, so the three noise realisations are NOT bit-identical

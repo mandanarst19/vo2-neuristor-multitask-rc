@@ -1,5 +1,5 @@
 # =============================================================================
-# T_SUB — SUB-THRESHOLD MECHANISM TEST (Paper 1, novelty 3) — main protocol (60k), σ = 0
+# T_SUB — SUB-THRESHOLD MECHANISM TEST (paper) — main protocol (60k), σ = 0
 # =============================================================================
 # QUESTION: is the colour gain before the first switch (cumulative 0–2 µs: 52.54 % vs 22.32 % for the
 # raw input) caused by heating of the device changing its resistance R(T)?
@@ -11,7 +11,7 @@
 #       I is exactly proportional to the input voltage.
 #       PREDICTION: (c) falls to the raw-input level 85.00 / 22.32 / 88.99.
 # If (c) falls to the raw-input level while (a) stays at 52.5 %, the sub-threshold colour gain is
-# SHOWN to come from heating-induced changes of R (Results 3.2 can then drop "consistent with").
+# SHOWN to come from heating-induced changes of R.
 # Also reported: the 0–1 µs window (bins 0–1), and the peak temperature rise before 2 µs
 # (ink vs background) as a physical number for the Discussion.
 #

@@ -1,5 +1,5 @@
 # =============================================================================
-# UNCOUPLED reservoir (σ = 0, 60k) — ridge + LOGISTIC colour readout — Paper 1, novelty 2
+# UNCOUPLED reservoir (σ = 0, 60k) — ridge + LOGISTIC colour readout
 # STANDALONE Kaggle cell. Needs model.py + paper1_data.json (version with baseline_D_logistic_and_20k)
 # in the inputs, Internet ON, GPU T4 (simulation), RAM ~15 GB peak.
 #

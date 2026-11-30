@@ -1,0 +1,1 @@
+{"task": "sinesquare", "name": "T2.0_c0.02_C1.0", "metric": "error rate %", "cond": {"T_step_us": 2.0, "c": 0.02, "c0": 1.0, "reset_each_input": false}, "seeds": [[0, 1], [10, 11], [20, 21]], "test": {"values": [19.3, 31.3, 22.0], "mean": 24.2, "sd": 6.295236294214857}, "minutes": 16.906591967741647}

@@ -1,6 +1,6 @@
 # =============================================================================
 # R1 — FINAL σ = 0 RUN, 60k, ALL TIME WINDOWS  (RECONSTRUCTION of the lost notebook)
-# Paper 1 → paper1_data.json: sigma0_60k_final (Table II, sliding windows, confusions)
+# Paper → paper1_data.json: sigma0_60k_final (Table II, sliding windows, confusions)
 # =============================================================================
 # RECONSTRUCTED, NOT THE ORIGINAL: the original notebook is lost. This script uses the verified core
 # (it already reproduced 91.38 / 81.47 / 93.43) and the readout logic of the T1 notebook (one Gram,

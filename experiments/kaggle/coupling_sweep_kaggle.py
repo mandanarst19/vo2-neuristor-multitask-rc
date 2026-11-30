@@ -1,5 +1,5 @@
 # =============================================================================
-# Thermal-coupling SWEEP — P5 protocol, n_train = 20k — STANDALONE Kaggle cell (Paper 1, Fig. 6)
+# Thermal-coupling SWEEP — P5 protocol, n_train = 20k — STANDALONE Kaggle cell (Paper, Fig. 6)
 # =============================================================================
 # Needs in the notebook inputs: model.py (Zhang code) and paper1_data.json (the version with
 # coupling_control_20k). Internet ON (MNIST). Accelerator: GPU T4.

@@ -1,6 +1,6 @@
 # =============================================================================
 # R3 — BASELINES A (raw input), B (random tanh features), D (per-pixel sigmoids), 60k  (RECONSTRUCTION)
-# Paper 1 → paper1_data.json: baselines_60k (A 85.00/22.32/88.99, B 94.87/43.18/96.08, D 86.40/88.28/89.19)
+# Paper → paper1_data.json: baselines_60k (A 85.00/22.32/88.99, B 94.87/43.18/96.08, D 86.40/88.28/89.19)
 # =============================================================================
 # RECONSTRUCTED, NOT THE ORIGINAL. A and B are copied verbatim from the surviving tail of the rerun_v2
 # baseline cell (W_rf, b_rf, RandomState(1234), input standardised with fit-split stats); D is the

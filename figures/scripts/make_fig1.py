@@ -63,7 +63,7 @@ for k in range(4): arrow(X[k] + Wd + 0.4, X[k + 1] - 0.4)
 for yy, t, n in ((25, 'digit', 10), (16, 'color', 10), (7, 'parity', 2)):
     axP.add_patch(FancyArrowPatch((X[4] + Wd + 0.4, 16), (120, yy), arrowstyle='-|>', mutation_scale=7,
                                   lw=0.8, color=TASK_COL[t], shrinkA=0, shrinkB=0))
-    axP.text(121, yy, f"{'colour' if t == 'color' else t} ({n})", ha='left', va='center', fontsize=8,
+    axP.text(121, yy, f"{t} ({n})", ha='left', va='center', fontsize=8,
              color=TASK_COL[t], bbox=dict(boxstyle='round,pad=0.25', fc='white', ec=TASK_COL[t], lw=0.7))
 axP.text(129, -0.6, 'linear readouts\n(only trained part)', ha='center', va='top', fontsize=8, color='k', linespacing=1.1)
 
@@ -140,7 +140,7 @@ axc2.add_patch(Rectangle((-0.35, -(n - 1) * (s + g) - 0.35), W + 0.7, W + 0.7, f
                          ec='0.55', lw=0.5, ls=(0, (2, 1.5))))
 axc2.text(W / 2, -(n - 1) * (s + g) - 0.6, 'Al$_2$O$_3$ substrate · 28 × 28 array',
           ha='center', va='top', fontsize=8)
-axc2.text(W / 2, s + 0.55, 'heat flows to nearest neighbours', ha='center', va='bottom',
+axc2.text(W / 2, s + 0.55, 'heat flows to nearest neighbors', ha='center', va='bottom',
           fontsize=8, color='#B2182B')
 axc2.set_xlim(-0.6, W + 0.6); axc2.set_ylim(-(n - 1) * (s + g) - 1.6, s + 1.3)
 axc2.set_aspect('equal'); axc2.axis('off')

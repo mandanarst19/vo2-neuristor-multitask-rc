@@ -1,5 +1,5 @@
 # =============================================================================
-# C0 × σ grid — P5 protocol, n_train = 20k — STANDALONE Kaggle cell (Paper 1, Fig. 5a)
+# C0 × σ grid — P5 protocol, n_train = 20k — STANDALONE Kaggle cell (Paper, Fig. 5a)
 # =============================================================================
 # Needs in the notebook inputs: model.py (Zhang code) and paper1_data.json. Internet ON (MNIST).
 # Accelerator: GPU T4 recommended (simulation on GPU, ridge readout on CPU float64).
@@ -23,13 +23,13 @@ SMOKE = True
 # ---------------- conditions, in priority order (name, C0 factor, σ in code units) -------------
 RUN_SET = [
     ('c0_0.5_sigma0',    0.5, 0.0),     # the missing cell
-    ('c0_1.0_sigma0',    1.0, 0.0),     # was chat-only (90.19 / 78.99 / 92.56)
+    ('c0_1.0_sigma0',    1.0, 0.0),     # earlier run, printed output only (90.19 / 78.99 / 92.56)
     ('c0_1.5_sigma0',    1.5, 0.0),     # was printed output (90.08 / 77.90 / 92.40)
     ('c0_1.0_sigma3e-4', 1.0, 3e-4),    # reproduction check: file value 79.83 / 56.88 / 85.39
     ('c0_0.5_sigma3e-4', 0.5, 3e-4),    # reproduction check: file value 89.72 / 78.06 / 92.23
-    ('c0_0.5_sigma2e-4', 0.5, 2e-4),    # was chat-only (89.98 / 78.03 / 92.52)
-    ('c0_1.0_sigma2e-4', 1.0, 2e-4),    # was chat-only (85.90 / 76.75 / 89.16)
-    ('c0_1.5_sigma2e-4', 1.5, 2e-4),    # was chat-only (81.93 / 38.30 / 86.18)
+    ('c0_0.5_sigma2e-4', 0.5, 2e-4),    # earlier run, printed output only (89.98 / 78.03 / 92.52)
+    ('c0_1.0_sigma2e-4', 1.0, 2e-4),    # earlier run, printed output only (85.90 / 76.75 / 89.16)
+    ('c0_1.5_sigma2e-4', 1.5, 2e-4),    # earlier run, printed output only (81.93 / 38.30 / 86.18)
     ('c0_1.5_sigma3e-4', 1.5, 3e-4),    # never run
 ]
 CFG = dict(dt=10, t_max=10_000, T_base=325, R0=12.0, cth=0.15, couple=0.02, Vmin=10.5, Vmax=12.2,
