@@ -1,6 +1,7 @@
 """Fig. 1 — task, encoding, device and readout.
 
-Input : fig2_sim.npz (Kaggle simulation; holds the input voltages and traces of the 10 Fig-1a images)
+Input : fig2_sim.npz (Kaggle simulation; holds the input voltages and traces of the 10 Fig-1b images) and
+        snapshots_img78.npz in the same folder (first-switch maps of image 78, panel f)
 Output: fig1_overview.pdf / .svg / .png
 Usage : python make_fig1.py fig2_sim.npz OUTDIR
 Panels (a) and (b) are rebuilt from the stored input voltages: pixel = (V - Vmin) / ((Vmax - Vmin) L_c),
@@ -32,8 +33,8 @@ G = np.clip((VA - VMIN) / ((VMAX - VMIN) * L[YC][:, None]), 0, 1).reshape(-1, 28
 cmapV = plt.get_cmap('magma'); normV = Normalize(VMIN, VMAX)
 colV = lambda v: cmapV(0.08 + 0.72 * normV(v))
 
-fig = plt.figure(figsize=(150 * MM, 178 * MM))
-outer = fig.add_gridspec(3, 1, height_ratios=[0.5, 0.78, 1], hspace=0.30)
+fig = plt.figure(figsize=(150 * MM, 226 * MM))
+outer = fig.add_gridspec(4, 1, height_ratios=[0.5, 0.78, 1, 0.82], hspace=0.55)
 gsa = outer[1].subgridspec(2, 11, width_ratios=[1] * 10 + [0.12], wspace=0.08, hspace=0.30)
 gsb = outer[2].subgridspec(1, 3, width_ratios=[0.86, 1.0, 1.15], wspace=0.62)
 
@@ -162,9 +163,31 @@ axd1.set_xlabel('Time (µs)'); axd1.set_ylabel('$I$ (mA)')
 axd1.annotate('shading: 20 bins × 0.5 µs\ndots: max per bin = feature', xy=(0.5, 0), xycoords='axes fraction',
               xytext=(0, -27), textcoords='offset points', ha='center', va='top', fontsize=8)
 
-
+# ---------------- (f) switching front: first-switch time with and without coupling ----------------
+from scipy.ndimage import distance_transform_edt
+SN = np.load(_os.path.join(_os.path.dirname(SRC), 'snapshots_img78.npz'))
+gsf = outer[3].subgridspec(1, 5, width_ratios=[1, 1, 0.06, 0.85, 1.15], wspace=0.10)
+axf = [fig.add_subplot(gsf[0]), fig.add_subplot(gsf[1])]
+cmF = plt.get_cmap('viridis')
+for a_, key, ttl in ((axf[0], 'coupled_tfirst', 'with coupling'), (axf[1], 'uncoupled_tfirst', 'without coupling')):
+    imf = a_.imshow(SN[key].reshape(28, 28) / 1000, cmap=cmF, vmin=2.0, vmax=2.85, interpolation='nearest')
+    a_.set_xticks([]); a_.set_yticks([]); a_.set_title(ttl, fontsize=8, pad=3)
+cbax = axf[1].inset_axes([1.06, 0.0, 0.07, 1.0])
+cbf = fig.colorbar(imf, cax=cbax, ticks=[2.0, 2.4, 2.8])
+cbf.set_label('first switch (µs)', fontsize=8); cbf.ax.tick_params(labelsize=8)
+# median first-switch time of background pixels against distance to the nearest ink pixel (this image)
+ink = (SN['V'] > VMIN + 1e-6).reshape(28, 28); D = np.rint(distance_transform_edt(~ink)).reshape(-1)
+axg = fig.add_subplot(gsf[4])
+for key, col, lab in (('coupled_tfirst', '#5E3C99', 'with'), ('uncoupled_tfirst', '0.55', 'without')):
+    tf = SN[key] / 1000; dd = np.arange(1, 9)
+    med = [np.median(tf[(D == d)]) for d in dd]
+    axg.plot(dd, med, '-o', ms=2.5, lw=0.9, color=col, label=lab)
+axg.set_xlabel('distance to ink (px)'); axg.set_ylabel('first switch (µs)')
+axg.set_xticks([1, 4, 8]); axg.set_ylim(2.0, 2.9)
+axg.legend(frameon=False, fontsize=8, title='coupling', title_fontsize=8, loc='lower right')
+for s_ in ('top', 'right'): axg.spines[s_].set_visible(False)
 
 IOP.save(fig, f'{OUT}/fig1_overview', IOP.DOUBLE_MM,
-         labels=[(axP, 'a', -4), (axa[0][0], 'b', -12), (axb, 'c', -17), (axc1, 'd', -3), (axd1, 'e', -10)])
+         labels=[(axP, 'a', -4), (axa[0][0], 'b', -12), (axb, 'c', -17), (axc1, 'd', -3), (axd1, 'e', -10), (axf[0], 'f', -8)])
 print(f'(d) trace: image {int(z["idxA"][k])}, neuron {nbr}, V = {VA[k, nbr]:.3f} V')
 print(f'(b) ΔV = {dv:.2f} mV')

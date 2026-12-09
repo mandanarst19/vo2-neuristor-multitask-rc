@@ -6,4 +6,5 @@ authors:
     given-names: Mandana
 license: MIT
 repository-code: "https://github.com/mandanarst19/vo2-neuristor-multitask-rc"
-doi: "10.5281/zenodo.24692481"
+version: "1.1"
+doi: "10.5281/zenodo.24692481"  # replace with the v1.1 DOI from Zenodo

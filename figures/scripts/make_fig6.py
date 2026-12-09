@@ -1,8 +1,10 @@
 """Fig. 6 — thermal-coupling control and sweep. Only the neighbour heat flow S_couple = c·Sth is varied;
 the heat loss to the substrate is fixed at 0.92 Sth. Same 20k P5 protocol, C0 × 1.0, 10,000 test images.
 
-Panels: (a) accuracy vs c at σ = 0; (b) per-colour accuracy, coupled vs uncoupled, σ = 0.
-Input : paper1_data.json  (c0_sigma_grid_20k, coupling_control_20k, coupling_sweep_20k, baseline_D_logistic_and_20k, dataset, sigma0_60k_final)
+Panels: (a) accuracy vs c at σ = 0; (b) trade-off: colour vs digit/parity accuracy for every c and C0;
+(c) effective dimension (participation ratio) and neighbour correlation vs c; (d) per-colour accuracy, σ = 0.
+Input : paper1_data.json  (c0_sigma_grid_20k, coupling_control_20k, coupling_sweep_20k, baseline_D_logistic_and_20k,
+        dataset, sigma0_60k_final, state_geometry_3k)
 Output: fig6_coupling.pdf / .svg / .png
 Usage : python make_fig6.py paper1_data.json OUTDIR
 """
@@ -29,9 +31,9 @@ CS = [(0.0, U['uncoupled_sigma0'])] + sorted([(r['cond']['couple'], r) for k, r 
                                             + [(0.02, G['c0_1.0_sigma0'])], key=lambda x: x[0])
 cx = [c for c, _ in CS]
 
-fig = plt.figure(figsize=(150 * MM, 66 * MM))
-gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.0], wspace=0.35)
-axA, axC = (fig.add_subplot(gs[k]) for k in range(2))
+fig = plt.figure(figsize=(150 * MM, 132 * MM))
+gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1.0], wspace=0.40, hspace=0.55)
+axA, axB, axG, axC = (fig.add_subplot(gs[k // 2, k % 2]) for k in range(4))
 
 # ---------------- (a) accuracy vs coupling strength, σ = 0 ----------------
 for t, lab in TASKS:
@@ -46,7 +48,51 @@ axA.set_xticklabels(['0', '0.01', '0.02', '0.03', '0.04'])
 axA.set_xlabel('Coupling $c$ ($S_{\\rm couple}/S_{\\rm th}$)'); axA.set_ylabel('Test accuracy, σ = 0 (%)')
 axA.set_ylim(75, 96); axA.set_yticks(range(75, 96, 5)); axA.yaxis.grid(True, color='0.9', lw=0.4); axA.set_axisbelow(True)
 
-# ---------------- (b) per-colour accuracy at σ = 0, c = 0 vs c = 0.02 ----------------
+# ---------------- (b) trade-off: colour accuracy vs spatial accuracy ----------------
+for t in ('digit', 'parity'):
+    axB.plot([100 * r['test_acc']['color'] for _, r in CS], [100 * r['test_acc'][t] for _, r in CS],
+             '-' + IOP.TASK_MK[t], color=IOP.TASK_COL[t], ms=4, lw=1.0, mec='white', mew=0.4, zorder=3)
+for f in (0.5, 1.5):
+    r = G[f'c0_{f}_sigma0']
+    for t in ('digit', 'parity'):
+        axB.plot(100 * r['test_acc']['color'], 100 * r['test_acc'][t], IOP.TASK_MK[t], ms=5.5, mfc='white',
+                 mec=IOP.C0_COL[f], mew=1.1, zorder=4)
+for c, r in CS:
+    if c in (0.0, 0.005, 0.02, 0.04):
+        axB.annotate(f'{c:g}', (100 * r['test_acc']['color'], 100 * r['test_acc']['digit']),
+                     xytext=(0, -9), textcoords='offset points', ha='center', fontsize=7, color='0.3')
+# linear-blur baseline (blur_sigmoid_kaggle.py): Gaussian blur of the input, then per-pixel sigmoids
+BL = J['blur_sigmoid_20k']['selected']
+bs = [s_ for s_ in sorted(BL, key=float) if float(s_) <= 0.5 and float(s_) != 0.15]
+for t in ('digit', 'parity'):
+    axB.plot([100 * BL[s_]['test_acc']['color'] for s_ in bs], [100 * BL[s_]['test_acc'][t] for s_ in bs],
+             '--' + IOP.TASK_MK[t], color='0.45', ms=3.8, mfc='white', lw=0.8, zorder=2)
+for s_ in bs:
+    axB.annotate(f'{float(s_):g}', (100 * BL[s_]['test_acc']['color'], 100 * BL[s_]['test_acc']['digit']),
+                 xytext=(0, 5), textcoords='offset points', ha='center', fontsize=6.5, color='0.45')
+axB.set_xlabel('Color accuracy, σ = 0 (%)'); axB.set_ylabel('Digit / parity accuracy, σ = 0 (%)')
+axB.set_xlim(72, 97.5); axB.set_ylim(84, 94); axB.grid(True, color='0.9', lw=0.4); axB.set_axisbelow(True)
+
+# ---------------- (c) effective dimension and neighbour correlation vs c ----------------
+SG = J['state_geometry_3k']['runs']
+gk = sorted([k for k in SG if '_C' not in k], key=lambda k: SG[k]['couple'])
+gc_ = [SG[k]['couple'] for k in gk]
+pr = np.array([SG[k]['mean_sd']['PR'] for k in gk])
+axG.errorbar(gc_, pr[:, 0], yerr=pr[:, 1], fmt='-o', color=IOP.AUX, ms=4, lw=1.0, mec='white', mew=0.4, capsize=1.5)
+for f in (0.5, 1.5):
+    v = SG[f'c0.020_C{f}']['mean_sd']['PR'][0]
+    axG.plot(0.02, v, 'o', ms=5.5, mfc='white', mec=IOP.C0_COL[f], mew=1.1, zorder=4)
+axG.set_yscale('log'); axG.set_ylim(5, 150); axG.set_yticks([5, 10, 20, 50, 100]); axG.set_yticklabels(['5', '10', '20', '50', '100'])
+axG.set_xlim(-0.002, 0.042); axG.set_xticks([0, 0.01, 0.02, 0.03, 0.04]); axG.set_xticklabels(['0', '0.01', '0.02', '0.03', '0.04'])
+axG.set_xlabel('Coupling $c$ ($S_{\\rm couple}/S_{\\rm th}$)'); axG.set_ylabel('Participation ratio PR', color=IOP.AUX)
+axG.yaxis.grid(True, color='0.9', lw=0.4); axG.set_axisbelow(True)
+axG2 = axG.twinx()
+nc = [SG[k]['corr_within_colour_mean']['1'] for k in gk]
+axG2.plot(gc_, nc, '--D', color='0.35', ms=3.5, lw=0.9, mfc='white', mew=0.8)
+axG2.set_ylim(0, 0.45); axG2.set_ylabel('Neighbor correlation, same color', color='0.35')
+for sp_ in ('top',): axG2.spines[sp_].set_visible(False)
+
+# ---------------- (d) per-colour accuracy at σ = 0, c = 0 vs c = 0.02 ----------------
 DS = J['dataset']; NAMES = DS['colour_names']
 L = np.array(DS['palette_rgb'], float) @ np.array([0.299, 0.587, 0.114]); o = np.argsort(L); N = [NAMES[i] for i in o]
 pairs = J['sigma0_60k_final']['pairs']; in_pair = {n for p in pairs for n in p}
@@ -70,13 +116,18 @@ axC.yaxis.grid(True, color='0.9', lw=0.4); axC.set_axisbelow(True)
 h = [Line2D([], [], marker=IOP.TASK_MK[t], ls='-', lw=1.0, ms=4.5, color=IOP.TASK_COL[t], label=l) for t, l in TASKS]
 h += [Line2D([], [], color='k', lw=0.8, ls=(0, (4, 2)), label='per-pixel sigmoid, same protocol (a)'),
       Line2D([], [], color=IOP.AUX, lw=0.7, ls=':', label='default c = 0.02 (a)'),
-      Line2D([], [], marker='o', ls='', ms=4.5, mfc='k', mec='k', label='coupled, c = 0.02 (b)'),
-      Line2D([], [], marker='o', ls='', ms=4.5, mfc='white', mec='k', mew=1.1, label='uncoupled, c = 0 (b)'),
-      Patch(fc=PAIR_COL, alpha=0.10, label='pairs 9.35 mV apart (b)')]
-fig.canvas.draw(); _y = axA.get_position().y0 - 0.235
+      Line2D([], [], marker='o', ls='--', ms=3.8, mfc='white', color='0.45', lw=0.8, label='blur + sigmoids, σ$_b$ in px (b)'),
+      Line2D([], [], marker='o', ls='', ms=5, mfc='white', mec=IOP.C0_COL[0.5], mew=1.1, label='C$_0$ × 0.5, c = 0.02 (b, c)'),
+      Line2D([], [], marker='o', ls='', ms=5, mfc='white', mec=IOP.C0_COL[1.5], mew=1.1, label='C$_0$ × 1.5, c = 0.02 (b, c)'),
+      Line2D([], [], marker='o', ls='-', ms=4, color=IOP.AUX, label='PR, mean ± sd of 3 blocks (c)'),
+      Line2D([], [], marker='D', ls='--', ms=3.5, mfc='white', color='0.35', label='neighbor correlation (c)'),
+      Line2D([], [], marker='o', ls='', ms=4.5, mfc='k', mec='k', label='coupled, c = 0.02 (d)'),
+      Line2D([], [], marker='o', ls='', ms=4.5, mfc='white', mec='k', mew=1.1, label='uncoupled, c = 0 (d)'),
+      Patch(fc=PAIR_COL, alpha=0.10, label='pairs 9.35 mV apart (d)')]
+fig.canvas.draw(); _y = axG.get_position().y0 - 0.085
 fig.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, _y), ncol=3, frameon=False,
            handlelength=1.6, columnspacing=1.2)
-IOP.save(fig, f'{OUT}/fig6_coupling', IOP.DOUBLE_MM, labels=[(axA, 'a', -11), (axC, 'b', -11)])
+IOP.save(fig, f'{OUT}/fig6_coupling', IOP.DOUBLE_MM, labels=[(axA, 'a', -11), (axB, 'b', -11), (axG, 'c', -11), (axC, 'd', -11)])
 
 for c, r in CS:
     a = r['test_acc']; print(f'c = {c:.3f}: {100*a["digit"]:.2f} / {100*a["color"]:.2f} / {100*a["parity"]:.2f}')
